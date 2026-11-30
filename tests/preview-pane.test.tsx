@@ -35,18 +35,19 @@ test('the pane previews a theme, steps through the list and applies one', async 
   expect((await ui.find({ key: 'apply' }))?.text).toBe('Applied')
   expect(await ui.find({ type: 'Text', text: 'Metro Dusk' })).toBeDefined()
 
-  await ui.press({ key: 'next' })
+  await ui.press({ key: 'theme-silicon' })
   expect(await ui.find({ type: 'Text', text: 'Silicon' })).toBeDefined()
   expect((await ui.find({ key: 'apply' }))?.text).toBe('Apply Silicon')
 
-  await ui.select({ key: 'pick', value: 'pirates' })
-  expect(await ui.find({ type: 'Text', text: 'Pirates of Thu Duc' })).toBeDefined()
-
-  await ui.press({ key: 'theme-heist' })
-  expect((await ui.find({ key: 'apply' }))?.text).toBe('Apply Exam Heist')
+  await ui.press({ key: 'theme-tet' })
+  expect((await ui.find({ key: 'apply' }))?.text).toBe('Apply Tet Bloom')
+  // No hotkeys anywhere, and no list to scroll.
+  expect((await ui.findAll({ type: 'Button' })).length).toBe(32)
+  expect((await ui.find({ key: 'themes' }))?.props.flexWrap).toBe('wrap')
+  expect((await ui.findAll({ type: 'Button' })).every(b => b.props.hotkey === undefined)).toBe(true)
 
   await ui.press({ key: 'apply' })
-  expect(sets.at(-1)).toBe('uit-heist')
+  expect(sets.at(-1)).toBe('uit-tet')
   expect((await ui.find({ key: 'apply' }))?.text).toBe('Applied')
   await ui.unmount()
 })

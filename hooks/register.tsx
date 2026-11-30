@@ -656,30 +656,19 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const elements = $.ui.resolve(e)
-    const { Box, Text, Button, Select } = elements
+    const { Box, Text, Button } = elements
     const Svg = 'Svg' in elements ? elements.Svg : undefined
     const theme = findTheme(await read($, picked)) ?? THEMES[0]!
     const current = await read($, applied)
     const isApplied = theme.id === current
-    const anchors = (theme.palette.dark ?? theme.palette.light)!.gray!.anchors as Record<string, string>
-    const roles = theme.palette.roles as Record<string, string>
     const at = THEMES.indexOf(theme)
     const pick = (id: string) => update($, picked, () => id)
-    const step = (by: number) => pick(THEMES[(at + by + THEMES.length) % THEMES.length]!.id)
     const apply = async () => {
       const set = await applyTheme($, theme)
       $.ui.toast(set.isDrawn ? `UIT theme: ${theme.title}` : `UIT theme ${theme.title} saved, but nothing draws it here: ${set.reason}`)
     }
 
     const scene = Svg ? <Svg source={theme.scene.svg} alt={theme.scene.alt} /> : undefined
-    const swatches = (
-      <Text>
-        {[anchors['surface-0'], anchors['surface-3'], anchors['text-primary'], roles.accent, roles.success, roles.warning, roles.danger, roles.pro].map(color => (
-          <Text color={color}>{'■ '}</Text>
-        ))}
-      </Text>
-    )
-
     // Minimized to a widget: a glance, since clicks may not reach it.
     if (e.props.placement === 'widget') {
       return (
@@ -690,37 +679,30 @@ export const register: Register = on => {
       )
     }
 
-    const row = (t: Theme) => (
-      <Button key={`theme-${t.id}`} plain dimColor={t.id !== theme.id} onPress={() => pick(t.id)}>
-        {t.id === theme.id ? '▸ ' : '  '}
-        {t.title}
-        {t.id === current ? <Text color="claude"> applied</Text> : ''}
-      </Button>
-    )
+    // One screen, no scrolling: the scene, its name, every theme as a chip wrapping across the
+    // pane (the one on show outlined, the applied one ticked), and Apply. A click shows a theme.
+    const chip = (t: Theme) => {
+      const label = t.id === current ? `${t.title} \u2713` : t.title
+      return t.id === theme.id ? (
+        <Box key={`on-${t.id}`} borderStyle="round" borderColor="claude" padding={0}>
+          <Button key={`theme-${t.id}`} label={label} onPress={() => pick(t.id)} />
+        </Box>
+      ) : (
+        <Button key={`theme-${t.id}`} label={label} dimColor onPress={() => pick(t.id)} />
+      )
+    }
 
     return (
       <Box flexDirection="column" gap="sm">
         {scene}
         <Box flexDirection="row" alignItems="center" gap="sm">
-          <Button key="prev" label="Previous" hotkey="k" onPress={() => step(-1)} />
-          <Select key="pick" value={theme.id} options={THEMES.map(t => ({ value: t.id, label: t.title }))} onSelect={value => pick(value)} />
-          <Button key="next" label="Next" hotkey="j" onPress={() => step(1)} />
+          <Text weight="semibold" size="heading" wrap="truncate">{theme.title}</Text>
+          <Text dimColor>{`${at + 1} / ${THEMES.length}`}</Text>
         </Box>
-        <Box flexDirection="column">
-          <Text weight="semibold" size="heading">{theme.title}</Text>
-          <Text dimColor>{theme.blurb}</Text>
-          {swatches}
+        <Button key="apply" variant="primary" label={isApplied ? 'Applied' : `Apply ${theme.title}`} onPress={apply} />
+        <Box key="themes" flexDirection="row" flexWrap="wrap" alignItems="center" gap="xs">
+          {THEMES.map(chip)}
         </Box>
-        <Box flexDirection="row" alignItems="center" gap="sm">
-          <Button key="apply" variant="primary" hotkey="a" label={isApplied ? 'Applied' : `Apply ${theme.title}`} onPress={apply} />
-          <Text dimColor mono>/uit {theme.id}</Text>
-        </Box>
-        {(['Campus', 'Crossovers'] as const).map(group => (
-          <Box flexDirection="column" key={`group-${group}`}>
-            <Text dimColor weight="semibold">{group}</Text>
-            {THEMES.filter(t => groupOf(t) === group).map(row)}
-          </Box>
-        ))}
       </Box>
     )
   })
