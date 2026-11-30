@@ -21,6 +21,27 @@ Works in the Desktop and Mobile apps only for now; the terminal and VS Code draw
 | `/uit graduation` | Graduation morning: gowns, caps, confetti (light theme) |
 | `/uit teachers` | Teachers' Day (20/11): flowers for the lecturer |
 
+### Crossovers
+
+What if something else happened to the campus?
+
+| Command | Scene |
+| --- | --- |
+| `/uit wizard` | School of Wizardry: turrets, floating candles, owls, broomsticks |
+| `/uit doomsday` | Premiere night under a doomsday portal, a hero on Tower E |
+| `/uit vice` | Neon sunset boulevard: palms, flamingos, sports cars |
+| `/uit cyberpunk` | UIT 2077: hologram billboards, hover traffic, neon rain |
+| `/uit dibao` | Đi bão after a football win: flags, flares, fireworks |
+| `/uit concert` | Festival night on the sports field, a sea of lightsticks |
+| `/uit kaiju` | A colossus rises behind the domed halls |
+| `/uit invaders` | Pixel aliens march over campus, Tower E fires back |
+| `/uit mars` | The first off-world campus: habitat domes, a rocket, a rover |
+| `/uit atlantis` | The campus under the sea: kelp, jellyfish, a whale, a submarine |
+| `/uit aurora` | Northern lights over the lake |
+| `/uit noel` | Snow at UIT: the impossible Saigon Christmas |
+| `/uit jurassic` | Dinosaurs move onto campus (light theme) |
+| `/uit overgrown` | Twenty years after everyone left, nature takes the campus back (light theme) |
+
 Also: `/uit next`, `/uit off`, and `/uit-preview` for a local gallery (needs `python3`).
 
 ## Install

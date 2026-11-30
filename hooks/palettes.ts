@@ -171,3 +171,174 @@ export const GRADUATION = {
     git: { added: '#2d7a3e', removed: '#c0392b', modified: '#a86f14', merged: '#6d4f94' },
   },
 } as const
+
+// ---------------------------------------------------------------- crossover themes
+
+const lightPalette = (
+  label: string,
+  id: string,
+  roles: { accent: string; danger: string; success: string; warning: string; pro: string },
+  surfaces: readonly [string, string, string, string],
+  text: readonly [string, string, string],
+  git: { added: string; removed: string; modified: string; merged: string },
+) =>
+  ({
+    label,
+    id,
+    only: 'light',
+    roles,
+    light: {
+      gray: {
+        anchors: {
+          'surface-0': surfaces[0],
+          'surface-1': surfaces[1],
+          'surface-2': surfaces[2],
+          'surface-3': surfaces[3],
+          'text-primary': text[0],
+          'text-secondary': text[1],
+          'text-muted': text[2],
+        },
+      },
+      git,
+    },
+  }) as const
+
+// Castle indigo under candle gold.
+export const WIZARD = palette(
+  'UIT School of Wizardry',
+  'uit-wizard',
+  { accent: '#e8b040', danger: '#ef5a5a', success: '#4cc38a', warning: '#f6c445', pro: '#a88cf2' },
+  ['#0a0a26', '#0f0f31', '#15143c', '#1b1a47'],
+  ['#f2eefb', '#cec8e8', '#9e98c6'],
+  { added: '#5fd39a', removed: '#f2707a', modified: '#f6c445', merged: '#c0a6f6' },
+)
+
+// Snow night: cold blue with ribbon red.
+export const NOEL = palette(
+  'UIT Snow',
+  'uit-noel',
+  { accent: '#e8504a', danger: '#f0506a', success: '#3fbf7a', warning: '#f2c44a', pro: '#9a8cf2' },
+  ['#06142a', '#0a1c36', '#0e2442', '#132c4e'],
+  ['#eaf3fc', '#c2d3e8', '#90a8c6'],
+  { added: '#5ad08a', removed: '#f07a7a', modified: '#f2c44a', merged: '#b3a3f7' },
+)
+
+// Storm black-green, the portal's green as accent.
+export const DOOMSDAY = palette(
+  'UIT Doomsday Premiere',
+  'uit-doomsday',
+  { accent: '#35d488', danger: '#e23a48', success: '#58d08a', warning: '#f2c45a', pro: '#b07af6' },
+  ['#030b0c', '#06181a', '#0a2022', '#0f292b'],
+  ['#e4f5ec', '#bcd8cb', '#88a99b'],
+  { added: '#5ad08a', removed: '#f4707a', modified: '#f2c45a', merged: '#c0a2f6' },
+)
+
+// Arcade cabinet navy with phosphor cyan.
+export const INVADERS = palette(
+  'UIT Invaders',
+  'uit-invaders',
+  { accent: '#4fd0f0', danger: '#ff4a6a', success: '#4fd87a', warning: '#ffc23a', pro: '#e060d0' },
+  ['#04061a', '#080b26', '#0c1032', '#11163f'],
+  ['#eaf0ff', '#c2c8ea', '#9298c6'],
+  { added: '#5ce08a', removed: '#ff7090', modified: '#ffc23a', merged: '#d08af6' },
+)
+
+// Football-win night: maroon street, flag red.
+export const DIBAO = palette(
+  'UIT Di Bao',
+  'uit-dibao',
+  { accent: '#e8413a', danger: '#f04a6a', success: '#4cc36a', warning: '#ffd04a', pro: '#c08af0' },
+  ['#14070e', '#1c0a14', '#250e1b', '#2e1222'],
+  ['#fbeee8', '#e3cfc8', '#b99d97'],
+  { added: '#62d07e', removed: '#f4708a', modified: '#ffd04a', merged: '#d0a6f4' },
+)
+
+// Festival night: violet-black with stage magenta.
+export const CONCERT = palette(
+  'UIT Campus Concert',
+  'uit-concert',
+  { accent: '#ff3aa8', danger: '#f0505a', success: '#4cc38a', warning: '#ffb84a', pro: '#a88cf2' },
+  ['#0a0518', '#100822', '#170c2d', '#1e1138'],
+  ['#f4eefb', '#d3c8e8', '#a497c4'],
+  { added: '#5fd39a', removed: '#f2708a', modified: '#ffb84a', merged: '#c0a6f6' },
+)
+
+// Storm teal-black with the creature's glow.
+export const KAIJU = palette(
+  'UIT Kaiju Night',
+  'uit-kaiju',
+  { accent: '#2fc4e8', danger: '#f2584a', success: '#4cc38a', warning: '#f2c45a', pro: '#9a8cf2' },
+  ['#040d12', '#07151c', '#0b1d26', '#102630'],
+  ['#e2f3f6', '#b9d3d9', '#86a6ae'],
+  { added: '#5ad08a', removed: '#f07a6a', modified: '#f2c45a', merged: '#b0a2f5' },
+)
+
+// Light: fern green on sky cream.
+export const JURASSIC = lightPalette(
+  'UIT Jurassic Campus',
+  'uit-jurassic',
+  { accent: '#2f7a3a', danger: '#c8402e', success: '#2f8a4e', warning: '#a8700f', pro: '#6d4fb0' },
+  ['#eaf0dc', '#f1f5e6', '#f9fbf2', '#f9fbf2'],
+  ['#1c2a1e', '#384a3a', '#526354'],
+  { added: '#2d8a4e', removed: '#c0392b', modified: '#a86f14', merged: '#6d4f94' },
+)
+
+// Martian dusk: maroon-black with a cool cyan.
+export const MARS = palette(
+  'UIT Mars Campus',
+  'uit-mars',
+  { accent: '#3ac8e0', danger: '#f0604a', success: '#5ad08a', warning: '#f2b84a', pro: '#b08af0' },
+  ['#160a0e', '#1e0e13', '#271319', '#30181f'],
+  ['#fbeee6', '#e2cdc0', '#b89a8c'],
+  { added: '#62d08a', removed: '#f47a68', modified: '#f2b84a', merged: '#c0a6f6' },
+)
+
+// Abyss navy with coral pink.
+export const ATLANTIS = palette(
+  'UIT Atlantis',
+  'uit-atlantis',
+  { accent: '#f0788a', danger: '#f4605a', success: '#4ad0a0', warning: '#f2c44a', pro: '#a898f4' },
+  ['#04122c', '#071a38', '#0a2244', '#0e2a50'],
+  ['#e4f6f8', '#bcd8de', '#88aab6'],
+  { added: '#5ad8a0', removed: '#f47a80', modified: '#f2c44a', merged: '#b0a2f5' },
+)
+
+// Neon sunset: boulevard purple with hot pink.
+export const VICE = palette(
+  'UIT Vice Campus',
+  'uit-vice',
+  { accent: '#ff4aa8', danger: '#ff5a5a', success: '#3ad8a8', warning: '#ffc04a', pro: '#b48af4' },
+  ['#160a30', '#1e0e3e', '#27134c', '#30185a'],
+  ['#fbeefa', '#e0c8e6', '#b094c2'],
+  { added: '#4ae0b8', removed: '#ff7a8a', modified: '#ffc04a', merged: '#c8a2f8' },
+)
+
+// Neon-noir violet-black with acid yellow.
+export const CYBERPUNK = palette(
+  'UIT 2077',
+  'uit-cyberpunk',
+  { accent: '#e8e230', danger: '#ff4a6a', success: '#3ae0a0', warning: '#ffb02a', pro: '#c06af8' },
+  ['#0a0618', '#100a24', '#170f30', '#1e143c'],
+  ['#f0ecfb', '#cbc4e6', '#9a90c0'],
+  { added: '#4ae8b0', removed: '#ff6a8a', modified: '#e8e230', merged: '#d08af8' },
+)
+
+// Solar-storm night: black-navy with aurora green.
+export const AURORA = palette(
+  'UIT Aurora',
+  'uit-aurora',
+  { accent: '#34d68a', danger: '#f0606a', success: '#5ad08a', warning: '#f2c45a', pro: '#a080f0' },
+  ['#030718', '#071026', '#0b1732', '#101f3f'],
+  ['#e6f4f0', '#bcd2d6', '#8aa4b0'],
+  { added: '#5ad08a', removed: '#f2708a', modified: '#f2c45a', merged: '#b8a2f6' },
+)
+
+// Light: lichen cream and moss, rust as accent.
+export const OVERGROWN = lightPalette(
+  'UIT Overgrown',
+  'uit-overgrown',
+  { accent: '#b8562a', danger: '#c8402e', success: '#2f7a3a', warning: '#a8700f', pro: '#6d4fb0' },
+  ['#e6ead6', '#eef1e2', '#f8f9f0', '#f8f9f0'],
+  ['#1c2a1e', '#36463a', '#4e5e52'],
+  { added: '#2d7a3e', removed: '#c0392b', modified: '#a86f14', merged: '#6d4f94' },
+)
