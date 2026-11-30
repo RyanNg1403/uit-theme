@@ -45,7 +45,7 @@ def build() -> int:
         ".rope{transform-box:fill-box;transform-origin:50% 0;animation:rope 14s ease-in-out infinite alternate}@keyframes rope{from{transform:scaleY(.16)}to{transform:scaleY(1)}}",
         ".bag{animation:bagd 14s ease-in-out infinite alternate}@keyframes bagd{from{transform:translateY(0)}to{transform:translateY(42px)}}",
         ".pan{transform-box:fill-box;transform-origin:100% 0;animation:pan 9s ease-in-out infinite alternate}@keyframes pan{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}",
-        ".puff{animation:puff linear infinite}@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.5}100%{transform:translate(-12px,-9px) scale(1.6);opacity:0}}",
+        ".puff{transform-box:fill-box;transform-origin:50% 50%;animation:puff linear infinite}@keyframes puff{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.5}100%{transform:translate(-12px,-9px) scale(1.6);opacity:0}}",
         ".shim{animation:shim ease-in-out infinite alternate}@keyframes shim{from{opacity:.15}to{opacity:.7}}",
     )
 
@@ -199,7 +199,7 @@ def build() -> int:
     m.add(f'<circle {m.st("br", 3, 0)} cx="{vx0 + 50}" cy="190" r="7" fill="url(#{m.glow_def("#fff2b8", 0.5)})"/>')
     sm = m.glow_def("#aab0d0", 0.6)
     for i in range(3):
-        m.add(f'<g transform="translate({vx0 - 2} 193)"><circle {m.st("puff", 2.4, i * 0.8)} r="3" fill="url(#{sm})" style="transform-box:fill-box;transform-origin:50% 50%"/></g>')
+        m.add(f'<g transform="translate({vx0 - 2} 193)"><circle {m.st("puff", 2.4, i * 0.8)} r="3" fill="url(#{sm})"/></g>')
 
     # Guards on patrol, torch beams sweeping ahead of them.
     guard = Look(skin=SKIN[1], hair="#14121e", cap="#1a2040", shirt="#3a4a8a", sleeves="long", pants="#141830", shoes="#0a0a12")
