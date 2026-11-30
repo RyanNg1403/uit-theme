@@ -342,3 +342,53 @@ export const OVERGROWN = lightPalette(
   ['#1c2a1e', '#36463a', '#4e5e52'],
   { added: '#2d7a3e', removed: '#c0392b', modified: '#a86f14', merged: '#6d4f94' },
 )
+
+// Light: summer-film sky cream with meadow green.
+export const GHIBLI = lightPalette(
+  'UIT Spirit Campus',
+  'uit-ghibli',
+  { accent: '#2f6fb8', danger: '#c8402e', success: '#2f8a4e', warning: '#a8700f', pro: '#6d4fb0' },
+  ['#e8f0e2', '#f0f5ea', '#f9fbf5', '#f9fbf5'],
+  ['#1c2a22', '#38483e', '#526258'],
+  { added: '#2d8a4e', removed: '#c0392b', modified: '#a86f14', merged: '#6d4f94' },
+)
+
+// Light: high-noon sand with a turquoise accent.
+export const WESTERN = lightPalette(
+  'UIT Wild West',
+  'uit-western',
+  { accent: '#1f7f86', danger: '#c8402e', success: '#3a7a2a', warning: '#a8640f', pro: '#7a4fa8' },
+  ['#f0e4cc', '#f5ecda', '#fbf6ea', '#fbf6ea'],
+  ['#2a2016', '#4a3a2a', '#655443'],
+  { added: '#3a7a2e', removed: '#c0392b', modified: '#a86414', merged: '#6d4f94' },
+)
+
+// Midnight blue-black with jumpsuit red.
+export const HEIST = palette(
+  'UIT Exam Heist',
+  'uit-heist',
+  { accent: '#e8453a', danger: '#f0506a', success: '#4cc38a', warning: '#f2c44a', pro: '#a08cf2' },
+  ['#050818', '#090d24', '#0d1330', '#12193c'],
+  ['#eaeefb', '#c4cae6', '#949cc4'],
+  { added: '#5ad08a', removed: '#f4708a', modified: '#f2c44a', merged: '#b8a6f6' },
+)
+
+// Dusk sea indigo with lantern amber.
+export const PIRATES = palette(
+  'UIT Pirates of Thu Duc',
+  'uit-pirates',
+  { accent: '#f0a03a', danger: '#ef5a5a', success: '#4cc38a', warning: '#f6c445', pro: '#b08cf2' },
+  ['#0e0a26', '#140f31', '#1a143c', '#211a48'],
+  ['#f4eefb', '#d2c8e6', '#a297c4'],
+  { added: '#5fd39a', removed: '#f2707a', modified: '#f6c445', merged: '#c0a6f6' },
+)
+
+// Quarantine night: fog teal-black with biohazard green.
+export const OUTBREAK = palette(
+  'UIT Outbreak',
+  'uit-outbreak',
+  { accent: '#6fe07c', danger: '#f04a3a', success: '#58c97a', warning: '#e8c020', pro: '#a898f4' },
+  ['#060d0d', '#0a1614', '#0f1f1b', '#142823'],
+  ['#e2efe4', '#b9d3c2', '#88a694'],
+  { added: '#5ad08a', removed: '#f47a6a', modified: '#e8c020', merged: '#b0a2f5' },
+)

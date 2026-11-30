@@ -11,7 +11,9 @@ import {
   DIBAO,
   DOOMSDAY,
   EXAM,
+  GHIBLI,
   GRADUATION,
+  HEIST,
   INVADERS,
   JOBFAIR,
   JURASSIC,
@@ -21,12 +23,15 @@ import {
   MONSOON,
   NAVY,
   NOEL,
+  OUTBREAK,
   OVERGROWN,
+  PIRATES,
   SILICON,
   TEACHERS,
   TET,
   TRUNGTHU,
   VICE,
+  WESTERN,
   WIZARD,
 } from './palettes'
 import { previewPage } from './preview'
@@ -39,7 +44,9 @@ import { SCENE as DAWN_SCENE } from './scenes/dawn'
 import { SCENE as DIBAO_SCENE } from './scenes/dibao'
 import { SCENE as DOOMSDAY_SCENE } from './scenes/doomsday'
 import { SCENE as EXAM_SCENE } from './scenes/exam'
+import { SCENE as GHIBLI_SCENE } from './scenes/ghibli'
 import { SCENE as GRADUATION_SCENE } from './scenes/graduation'
+import { SCENE as HEIST_SCENE } from './scenes/heist'
 import { SCENE as INVADERS_SCENE } from './scenes/invaders'
 import { SCENE as JOBFAIR_SCENE } from './scenes/jobfair'
 import { SCENE as JURASSIC_SCENE } from './scenes/jurassic'
@@ -49,12 +56,15 @@ import { SCENE as METRO_SCENE } from './scenes/metro'
 import { SCENE as MONSOON_SCENE } from './scenes/monsoon'
 import { SCENE as NAVY_SCENE } from './scenes/navy'
 import { SCENE as NOEL_SCENE } from './scenes/noel'
+import { SCENE as OUTBREAK_SCENE } from './scenes/outbreak'
 import { SCENE as OVERGROWN_SCENE } from './scenes/overgrown'
+import { SCENE as PIRATES_SCENE } from './scenes/pirates'
 import { SCENE as SILICON_SCENE } from './scenes/silicon'
 import { SCENE as TEACHERS_SCENE } from './scenes/teachers'
 import { SCENE as TET_SCENE } from './scenes/tet'
 import { SCENE as TRUNGTHU_SCENE } from './scenes/trungthu'
 import { SCENE as VICE_SCENE } from './scenes/vice'
+import { SCENE as WESTERN_SCENE } from './scenes/western'
 import { SCENE as WIZARD_SCENE } from './scenes/wizard'
 
 type Palette = Parameters<typeof makeColors>[0]
@@ -386,9 +396,71 @@ const THEMES: readonly Theme[] = [
       opacity: 0.7,
     },
   },
+  {
+    id: 'ghibli',
+    title: 'Spirit Campus',
+    blurb: 'A summer afternoon with a forest spirit dozing under the flame tree and a fox-bus at the stop (light)',
+    palette: GHIBLI,
+    scheme: 'light',
+    scene: {
+      svg: GHIBLI_SCENE,
+      alt: 'A pixel-art summer afternoon on a university campus, with towering clouds, a big round green forest spirit dozing under a red flame tree, a fox-shaped bus at a bus stop, a domed hall and a glass tower covered in ivy',
+      tint: '#e8f0e2',
+      opacity: 0.7,
+    },
+  },
+  {
+    id: 'western',
+    title: 'Wild West UIT',
+    blurb: 'High noon on the main road: saloon-front halls, a windmill on Tower E, a horse hitched beside a scooter (light)',
+    palette: WESTERN,
+    scheme: 'light',
+    scene: {
+      svg: WESTERN_SCENE,
+      alt: 'A pixel-art frontier town at noon on a university campus, with domed halls behind wooden saloon fronts, a glass tower topped with a water tank and a windmill, mesas, cacti, a horse hitched beside a scooter and people in hats on a sandy street',
+      tint: '#f0e4cc',
+      opacity: 0.7,
+    },
+  },
+  {
+    id: 'heist',
+    title: 'Exam Heist',
+    blurb: '3 AM at Tower E: red jumpsuits on ropes, laser tripwires on the plaza, a getaway van',
+    palette: HEIST,
+    scene: {
+      svg: HEIST_SCENE,
+      alt: 'A pixel-art night on a university campus under a full moon, with figures in red jumpsuits rappelling down a glass tower, red laser tripwires across a plaza, a guard with a flashlight and a van waiting on the road',
+      tint: '#050818',
+      opacity: 0.74,
+    },
+  },
+  {
+    id: 'pirates',
+    title: 'Pirates of Thu Duc',
+    blurb: 'A galleon anchored on the lake at dusk, a treasure chest on the bank, Tower E as the lighthouse',
+    palette: PIRATES,
+    scene: {
+      svg: PIRATES_SCENE,
+      alt: 'A pixel-art dusk over a campus lake, with a three-masted pirate ship at anchor, a rowboat, pirates around a glowing treasure chest on the shore, palms, a domed hall and a glass tower with a lighthouse beam',
+      tint: '#0e0a26',
+      opacity: 0.72,
+    },
+  },
+  {
+    id: 'outbreak',
+    title: 'Outbreak',
+    blurb: 'A quarantined campus on a foggy night: the lab tower glows green, survivors hold the barricade',
+    palette: OUTBREAK,
+    scene: {
+      svg: OUTBREAK_SCENE,
+      alt: 'A pixel-art foggy night on a quarantined university campus, with boarded domed halls, a glass tower lit toxic green under a red beacon, a sandbag barricade with two survivors and a quarantine tent, an abandoned police car, zombies shambling and a helicopter searchlight',
+      tint: '#060d0d',
+      opacity: 0.74,
+    },
+  },
 ]
 
-const ALIASES: Record<string, string> = { scene: 'navy', 'tet-bloom': 'tet', 'metro-dusk': 'metro', 'trung-thu': 'trungthu', 'mid-autumn': 'trungthu', 'exam-night': 'exam', 'campus-dawn': 'dawn', 'job-fair': 'jobfair', 'after-school': 'afterschool', dusk: 'afterschool', grad: 'graduation', 'teachers-day': 'teachers', '20-11': 'teachers', '2011': 'teachers', hogwarts: 'wizard', wizardry: 'wizard', avengers: 'doomsday', premiere: 'doomsday', gta: 'vice', 'vice-city': 'vice', '2077': 'cyberpunk', 'di-bao': 'dibao', bao: 'dibao', festival: 'concert', godzilla: 'kaiju', arcade: 'invaders', atlantic: 'atlantis', sea: 'atlantis', snow: 'noel', christmas: 'noel', xmas: 'noel', dino: 'jurassic', dinosaurs: 'jurassic', 'northern-lights': 'aurora' }
+const ALIASES: Record<string, string> = { scene: 'navy', 'tet-bloom': 'tet', 'metro-dusk': 'metro', 'trung-thu': 'trungthu', 'mid-autumn': 'trungthu', 'exam-night': 'exam', 'campus-dawn': 'dawn', 'job-fair': 'jobfair', 'after-school': 'afterschool', dusk: 'afterschool', grad: 'graduation', 'teachers-day': 'teachers', '20-11': 'teachers', '2011': 'teachers', hogwarts: 'wizard', wizardry: 'wizard', avengers: 'doomsday', premiere: 'doomsday', gta: 'vice', 'vice-city': 'vice', '2077': 'cyberpunk', 'di-bao': 'dibao', bao: 'dibao', festival: 'concert', godzilla: 'kaiju', arcade: 'invaders', atlantic: 'atlantis', sea: 'atlantis', snow: 'noel', christmas: 'noel', xmas: 'noel', dino: 'jurassic', dinosaurs: 'jurassic', 'northern-lights': 'aurora', spirit: 'ghibli', 'wild-west': 'western', cowboy: 'western', 'exam-heist': 'heist', pirate: 'pirates', zombie: 'outbreak', zombies: 'outbreak', 're': 'outbreak' }
 const STORE_KEY = 'theme'
 const LEGACY_KEY = 'variant'
 const PLUGIN = 'uit-theme'

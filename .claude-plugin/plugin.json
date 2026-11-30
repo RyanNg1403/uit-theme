@@ -1,7 +1,7 @@
 {
   "name": "uit-theme",
-  "version": "0.9.0",
-  "description": "UIT themes for the University of Information Technology (VNU-HCM): twenty-six animated pixel-art scenes with matching palettes: twelve campus scenes (Navy, Monsoon, Metro Dusk, Silicon, Tet Bloom, Trung Thu, Exam Night, Campus Dawn, Job Fair, After School, Graduation, Teachers' Day) and fourteen crossovers (School of Wizardry, Doomsday Premiere, Vice Campus, UIT 2077, Di Bao, Campus Concert, Kaiju Night, Invaders, Mars Campus, Atlantis, Aurora, Snow at UIT, Jurassic Campus, Overgrown)",
+  "version": "0.10.0",
+  "description": "UIT themes for the University of Information Technology (VNU-HCM): thirty-one animated pixel-art scenes with matching palettes: twelve campus scenes (Navy, Monsoon, Metro Dusk, Silicon, Tet Bloom, Trung Thu, Exam Night, Campus Dawn, Job Fair, After School, Graduation, Teachers' Day) and nineteen crossovers (School of Wizardry, Doomsday Premiere, Vice Campus, UIT 2077, Di Bao, Campus Concert, Kaiju Night, Invaders, Mars Campus, Atlantis, Aurora, Snow at UIT, Jurassic Campus, Overgrown, Spirit Campus, Wild West UIT, Exam Heist, Pirates of Thu Duc, Outbreak)",
   "license": "MIT",
   "author": {
     "name": "RyanNg1403"

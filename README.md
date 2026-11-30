@@ -1,6 +1,6 @@
 # UIT Themes
 
-Twenty-six animated pixel-art themes for the Claude desktop app, inspired by the University of Information Technology (UIT), VNU-HCM.
+Thirty-one animated pixel-art themes for the Claude desktop app, inspired by the University of Information Technology (UIT), VNU-HCM.
 
 ![UIT themes switching in the Code tab](docs/demo.gif)
 
@@ -82,6 +82,17 @@ Switch with `/uit <theme>`. Also: `/uit next`, `/uit off`, and `/uit-preview` fo
   <tr>
     <td width="50%"><img src="docs/screenshots/jurassic.png" alt="Jurassic Campus: a pixel-art scene"><br><b>Jurassic Campus</b> <code>/uit jurassic</code><br>Dinosaurs move onto campus (light)</td>
     <td width="50%"><img src="docs/screenshots/overgrown.png" alt="Overgrown: a pixel-art scene"><br><b>Overgrown</b> <code>/uit overgrown</code><br>Twenty years on, nature takes the campus back (light)</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/ghibli.png" alt="Spirit Campus: a pixel-art scene"><br><b>Spirit Campus</b> <code>/uit ghibli</code><br>A forest spirit under the flame tree, a fox-bus at the stop (light)</td>
+    <td width="50%"><img src="docs/screenshots/western.png" alt="Wild West UIT: a pixel-art scene"><br><b>Wild West UIT</b> <code>/uit western</code><br>High noon: saloon-front halls, a windmill on Tower E (light)</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/heist.png" alt="Exam Heist: a pixel-art scene"><br><b>Exam Heist</b> <code>/uit heist</code><br>Red jumpsuits on ropes, laser tripwires, a getaway van</td>
+    <td width="50%"><img src="docs/screenshots/pirates.png" alt="Pirates of Thu Duc: a pixel-art scene"><br><b>Pirates of Thu Duc</b> <code>/uit pirates</code><br>A galleon on the lake, treasure on the bank</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/outbreak.png" alt="Outbreak: a pixel-art scene"><br><b>Outbreak</b> <code>/uit outbreak</code><br>A quarantined campus in the fog, survivors at the barricade</td>
   </tr>
 </table>
 
