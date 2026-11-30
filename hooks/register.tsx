@@ -1,20 +1,71 @@
 import type { EngineInterface as Engine, Register, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
-import { AFTERSCHOOL, DAWN, EXAM, GRADUATION, JOBFAIR, METRO, MONSOON, NAVY, SILICON, TEACHERS, TET, TRUNGTHU } from './palettes'
+import {
+  AFTERSCHOOL,
+  ATLANTIS,
+  AURORA,
+  CONCERT,
+  CYBERPUNK,
+  DAWN,
+  DIBAO,
+  DOOMSDAY,
+  EXAM,
+  GHIBLI,
+  GRADUATION,
+  HEIST,
+  INVADERS,
+  JOBFAIR,
+  JURASSIC,
+  KAIJU,
+  MARS,
+  METRO,
+  MONSOON,
+  NAVY,
+  NOEL,
+  OUTBREAK,
+  OVERGROWN,
+  PIRATES,
+  SILICON,
+  TEACHERS,
+  TET,
+  TRUNGTHU,
+  VICE,
+  WESTERN,
+  WIZARD,
+} from './palettes'
 import { previewPage } from './preview'
 import { SCENE as AFTERSCHOOL_SCENE } from './scenes/afterschool'
+import { SCENE as ATLANTIS_SCENE } from './scenes/atlantis'
+import { SCENE as AURORA_SCENE } from './scenes/aurora'
+import { SCENE as CONCERT_SCENE } from './scenes/concert'
+import { SCENE as CYBERPUNK_SCENE } from './scenes/cyberpunk'
 import { SCENE as DAWN_SCENE } from './scenes/dawn'
+import { SCENE as DIBAO_SCENE } from './scenes/dibao'
+import { SCENE as DOOMSDAY_SCENE } from './scenes/doomsday'
 import { SCENE as EXAM_SCENE } from './scenes/exam'
+import { SCENE as GHIBLI_SCENE } from './scenes/ghibli'
 import { SCENE as GRADUATION_SCENE } from './scenes/graduation'
+import { SCENE as HEIST_SCENE } from './scenes/heist'
+import { SCENE as INVADERS_SCENE } from './scenes/invaders'
 import { SCENE as JOBFAIR_SCENE } from './scenes/jobfair'
+import { SCENE as JURASSIC_SCENE } from './scenes/jurassic'
+import { SCENE as KAIJU_SCENE } from './scenes/kaiju'
+import { SCENE as MARS_SCENE } from './scenes/mars'
 import { SCENE as METRO_SCENE } from './scenes/metro'
 import { SCENE as MONSOON_SCENE } from './scenes/monsoon'
 import { SCENE as NAVY_SCENE } from './scenes/navy'
+import { SCENE as NOEL_SCENE } from './scenes/noel'
+import { SCENE as OUTBREAK_SCENE } from './scenes/outbreak'
+import { SCENE as OVERGROWN_SCENE } from './scenes/overgrown'
+import { SCENE as PIRATES_SCENE } from './scenes/pirates'
 import { SCENE as SILICON_SCENE } from './scenes/silicon'
 import { SCENE as TEACHERS_SCENE } from './scenes/teachers'
 import { SCENE as TET_SCENE } from './scenes/tet'
 import { SCENE as TRUNGTHU_SCENE } from './scenes/trungthu'
+import { SCENE as VICE_SCENE } from './scenes/vice'
+import { SCENE as WESTERN_SCENE } from './scenes/western'
+import { SCENE as WIZARD_SCENE } from './scenes/wizard'
 
 type Palette = Parameters<typeof makeColors>[0]
 
@@ -175,9 +226,241 @@ const THEMES: readonly Theme[] = [
       opacity: 0.74,
     },
   },
+  {
+    id: 'wizard',
+    title: 'School of Wizardry',
+    blurb: 'UIT as a castle by the lake: turrets, floating candles, owls, students on broomsticks',
+    palette: WIZARD,
+    scene: {
+      svg: WIZARD_SCENE,
+      alt: 'A pixel-art university campus at night as a wizarding castle, with domed halls between turrets, an observatory tower, floating candles, owls, students flying on broomsticks, robed students carrying glowing wand-lights and a full moon reflected in a lake',
+      tint: '#0a0a26',
+      opacity: 0.72,
+    },
+  },
+  {
+    id: 'doomsday',
+    title: 'Doomsday Premiere',
+    blurb: 'Premiere night under a doomsday portal: a hero on Tower E, searchlights, a red carpet crowd',
+    palette: DOOMSDAY,
+    scene: {
+      svg: DOOMSDAY_SCENE,
+      alt: 'A pixel-art stormy night on a university campus, with a swirling green and violet portal in the sky, a beam of light rising from a glass tower where a caped figure stands, searchlights, and a crowd with phones along a red carpet',
+      tint: '#030b0c',
+      opacity: 0.74,
+    },
+  },
+  {
+    id: 'vice',
+    title: 'Vice Campus',
+    blurb: 'Neon sunset boulevard: a slit sun over the lake, palms, flamingos, sports cars, a helicopter over the Tower E hotel',
+    palette: VICE,
+    scene: {
+      svg: VICE_SCENE,
+      alt: 'A pixel-art neon sunset over a lake, with a huge striped sun, leaning palm trees, a pastel art-deco tower with neon strips, a domed beach club, flamingos, sports cars on a boulevard and a helicopter sweeping a searchlight',
+      tint: '#160a30',
+      opacity: 0.72,
+    },
+  },
+  {
+    id: 'cyberpunk',
+    title: 'UIT 2077',
+    blurb: 'Neon-noir campus in the rain: hologram billboards on Tower E, hover traffic, a night food cart, puddles full of neon',
+    palette: CYBERPUNK,
+    scene: {
+      svg: CYBERPUNK_SCENE,
+      alt: 'A pixel-art futuristic campus on a rainy night, with a dark glass tower carrying glowing billboards and antenna lights, domed halls ringed in neon, flying cars with light trails, people under umbrellas, a food cart and neon reflections on a wet road',
+      tint: '#0a0618',
+      opacity: 0.74,
+    },
+  },
+  {
+    id: 'dibao',
+    title: 'Di Bao',
+    blurb: 'Football-win night at the UIT gate: scooters streaming past with red flags, flares, fireworks',
+    palette: DIBAO,
+    scene: {
+      svg: DIBAO_SCENE,
+      alt: 'A pixel-art night street outside a university, with scooters carrying riders in red shirts waving red flags with a gold star, cheering fans on the sidewalk, red flares, fireworks, domed halls and a glass tower hung with a long red banner',
+      tint: '#14070e',
+      opacity: 0.74,
+    },
+  },
+  {
+    id: 'concert',
+    title: 'Campus Concert',
+    blurb: 'Festival night on the sports field: LED stage, sweeping light beams, a sea of lightsticks',
+    palette: CONCERT,
+    scene: {
+      svg: CONCERT_SCENE,
+      alt: 'A pixel-art outdoor concert at night on a university field, with a truss stage and a colourful LED wall, a band, light beams sweeping the sky, a crowd seen from behind holding pink and cyan lightsticks, balloons and a lit glass tower',
+      tint: '#0a0518',
+      opacity: 0.74,
+    },
+  },
+  {
+    id: 'kaiju',
+    title: 'Kaiju Night',
+    blurb: 'A colossus rises behind the domed halls: glowing plates, searchlights, helicopters, everyone riding out',
+    palette: KAIJU,
+    scene: {
+      svg: KAIJU_SCENE,
+      alt: 'A pixel-art stormy night on a university campus, with a giant dark creature with glowing blue back plates rising behind domed halls, searchlights and helicopters in the rain, a lit glass tower and students fleeing on scooters',
+      tint: '#040d12',
+      opacity: 0.74,
+    },
+  },
+  {
+    id: 'invaders',
+    title: 'Invaders',
+    blurb: 'Pixel aliens march over campus: Tower E fires back, shields over the domes, a saucer overhead',
+    palette: INVADERS,
+    scene: {
+      svg: INVADERS_SCENE,
+      alt: 'A pixel-art night sky full of rows of small green, magenta and cyan aliens above a university campus, with a glass tower firing laser bolts from its roof, green shield arcs over domed halls, and students cheering on the street',
+      tint: '#04061a',
+      opacity: 0.74,
+    },
+  },
+  {
+    id: 'mars',
+    title: 'Mars Campus',
+    blurb: 'The first off-world campus: habitat domes, a rocket on the pad, a rover out past Tower E',
+    palette: MARS,
+    scene: {
+      svg: MARS_SCENE,
+      alt: 'A pixel-art university campus on Mars at dusk, with glass habitat domes over domed halls, a rocket on a launch pad, a glass tower with solar panels and a dish, a rover, students in spacesuits and a small blue Earth in a butterscotch sky',
+      tint: '#160a0e',
+      opacity: 0.73,
+    },
+  },
+  {
+    id: 'atlantis',
+    title: 'Atlantis',
+    blurb: 'The campus under the sea after the biggest king tide ever: kelp, jellyfish, a whale, a yellow submarine',
+    palette: ATLANTIS,
+    scene: {
+      svg: ATLANTIS_SCENE,
+      alt: 'A pixel-art university campus under the sea, with coral and kelp growing on domed halls and a glass tower with lit windows, light shafts, jellyfish, schools of fish, a whale, a sea turtle, a scuba diver and a yellow mini-submarine',
+      tint: '#04122c',
+      opacity: 0.72,
+    },
+  },
+  {
+    id: 'aurora',
+    title: 'Aurora',
+    blurb: 'A solar storm brings the northern lights to the lake: green and violet curtains, shooting stars, fireflies',
+    palette: AURORA,
+    scene: {
+      svg: AURORA_SCENE,
+      alt: 'A pixel-art lakeside campus at night under green and violet aurora curtains, with a starry sky, a dark glass tower, a domed hall, the lights mirrored in a lake and students watching from the bank',
+      tint: '#030718',
+      opacity: 0.72,
+    },
+  },
+  {
+    id: 'noel',
+    title: 'Snow at UIT',
+    blurb: 'The impossible Saigon Christmas: snow on the domes and palms, a lit tree on the plaza, a snowman in a non la',
+    palette: NOEL,
+    scene: {
+      svg: NOEL_SCENE,
+      alt: 'A pixel-art university campus on a snowy Christmas night, with snow-capped domed halls and a glass tower, frosted palms, a decorated tree with blinking lights and presents, string lights between lamp posts, a snowman wearing a conical hat and scooters on a slushy road',
+      tint: '#06142a',
+      opacity: 0.74,
+    },
+  },
+  {
+    id: 'jurassic',
+    title: 'Jurassic Campus',
+    blurb: 'Dinosaurs move onto campus: a sauropod wading in the lake, a raptor on a leash, pterosaurs overhead (light)',
+    palette: JURASSIC,
+    scheme: 'light',
+    scene: {
+      svg: JURASSIC_SCENE,
+      alt: 'A pixel-art sunny morning on a university campus, with a long-necked dinosaur wading in a lake beside palms, a small horned dinosaur grazing by a domed hall, a student walking a little raptor on a leash, pterosaurs in the sky and a glass tower with vines',
+      tint: '#eaf0dc',
+      opacity: 0.7,
+    },
+  },
+  {
+    id: 'overgrown',
+    title: 'Overgrown',
+    blurb: 'Twenty years after everyone left: vines on Tower E, deer on the main road, a stream from the lake (light)',
+    palette: OVERGROWN,
+    scheme: 'light',
+    scene: {
+      svg: OVERGROWN_SCENE,
+      alt: 'A pixel-art abandoned campus reclaimed by nature on a bright morning, with a vine-covered glass tower, mossy domed halls, a rusted bus, grazing deer, a stream with a small waterfall and a traveller walking with a dog',
+      tint: '#e6ead6',
+      opacity: 0.7,
+    },
+  },
+  {
+    id: 'ghibli',
+    title: 'Spirit Campus',
+    blurb: 'A summer afternoon with a forest spirit dozing under the flame tree and a fox-bus at the stop (light)',
+    palette: GHIBLI,
+    scheme: 'light',
+    scene: {
+      svg: GHIBLI_SCENE,
+      alt: 'A pixel-art summer afternoon on a university campus, with towering clouds, a big round green forest spirit dozing under a red flame tree, a fox-shaped bus at a bus stop, a domed hall and a glass tower covered in ivy',
+      tint: '#e8f0e2',
+      opacity: 0.7,
+    },
+  },
+  {
+    id: 'western',
+    title: 'Wild West UIT',
+    blurb: 'High noon on the main road: saloon-front halls, a windmill on Tower E, a horse hitched beside a scooter (light)',
+    palette: WESTERN,
+    scheme: 'light',
+    scene: {
+      svg: WESTERN_SCENE,
+      alt: 'A pixel-art frontier town at noon on a university campus, with domed halls behind wooden saloon fronts, a glass tower topped with a water tank and a windmill, mesas, cacti, a horse hitched beside a scooter and people in hats on a sandy street',
+      tint: '#f0e4cc',
+      opacity: 0.7,
+    },
+  },
+  {
+    id: 'heist',
+    title: 'Exam Heist',
+    blurb: '3 AM at Tower E: red jumpsuits on ropes, laser tripwires on the plaza, a getaway van',
+    palette: HEIST,
+    scene: {
+      svg: HEIST_SCENE,
+      alt: 'A pixel-art night on a university campus under a full moon, with figures in red jumpsuits rappelling down a glass tower, red laser tripwires across a plaza, a guard with a flashlight and a van waiting on the road',
+      tint: '#050818',
+      opacity: 0.74,
+    },
+  },
+  {
+    id: 'pirates',
+    title: 'Pirates of Thu Duc',
+    blurb: 'A galleon anchored on the lake at dusk, a treasure chest on the bank, Tower E as the lighthouse',
+    palette: PIRATES,
+    scene: {
+      svg: PIRATES_SCENE,
+      alt: 'A pixel-art dusk over a campus lake, with a three-masted pirate ship at anchor, a rowboat, pirates around a glowing treasure chest on the shore, palms, a domed hall and a glass tower with a lighthouse beam',
+      tint: '#0e0a26',
+      opacity: 0.72,
+    },
+  },
+  {
+    id: 'outbreak',
+    title: 'Outbreak',
+    blurb: 'A quarantined campus on a foggy night: the lab tower glows green, survivors hold the barricade',
+    palette: OUTBREAK,
+    scene: {
+      svg: OUTBREAK_SCENE,
+      alt: 'A pixel-art foggy night on a quarantined university campus, with boarded domed halls, a glass tower lit toxic green under a red beacon, a sandbag barricade with two survivors and a quarantine tent, an abandoned police car, zombies shambling and a helicopter searchlight',
+      tint: '#060d0d',
+      opacity: 0.74,
+    },
+  },
 ]
 
-const ALIASES: Record<string, string> = { scene: 'navy', 'tet-bloom': 'tet', 'metro-dusk': 'metro', 'trung-thu': 'trungthu', 'mid-autumn': 'trungthu', 'exam-night': 'exam', 'campus-dawn': 'dawn', 'job-fair': 'jobfair', 'after-school': 'afterschool', dusk: 'afterschool', grad: 'graduation', 'teachers-day': 'teachers', '20-11': 'teachers', '2011': 'teachers' }
+const ALIASES: Record<string, string> = { scene: 'navy', 'tet-bloom': 'tet', 'metro-dusk': 'metro', 'trung-thu': 'trungthu', 'mid-autumn': 'trungthu', 'exam-night': 'exam', 'campus-dawn': 'dawn', 'job-fair': 'jobfair', 'after-school': 'afterschool', dusk: 'afterschool', grad: 'graduation', 'teachers-day': 'teachers', '20-11': 'teachers', '2011': 'teachers', hogwarts: 'wizard', wizardry: 'wizard', avengers: 'doomsday', premiere: 'doomsday', gta: 'vice', 'vice-city': 'vice', '2077': 'cyberpunk', 'di-bao': 'dibao', bao: 'dibao', festival: 'concert', godzilla: 'kaiju', arcade: 'invaders', atlantic: 'atlantis', sea: 'atlantis', snow: 'noel', christmas: 'noel', xmas: 'noel', dino: 'jurassic', dinosaurs: 'jurassic', 'northern-lights': 'aurora', spirit: 'ghibli', 'wild-west': 'western', cowboy: 'western', 'exam-heist': 'heist', pirate: 'pirates', zombie: 'outbreak', zombies: 'outbreak', 're': 'outbreak' }
 const STORE_KEY = 'theme'
 const LEGACY_KEY = 'variant'
 const PLUGIN = 'uit-theme'
@@ -200,7 +483,7 @@ const listing = (current: string) =>
   THEMES.map(theme => `${theme.id === current ? '>' : ' '} ${theme.id.padEnd(12)} ${theme.title}: ${theme.blurb}`).join('\n')
 
 const USAGE = [
-  '/uit <theme>       switch theme (navy, monsoon, metro, silicon, tet, trungthu, exam, dawn, jobfair, afterschool, graduation, teachers)',
+  `/uit <theme>       switch theme (${THEMES.map(theme => theme.id).join(', ')})`,
   '/uit next          cycle to the next theme',
   '/uit list          list themes',
   '/uit off           back to the default look',
@@ -291,7 +574,7 @@ export const register: Register = on => {
       }
     }
 
-    await $.command.register({ name: 'uit', description: 'UIT themes: /uit <navy|monsoon|metro|silicon|tet|trungthu|exam|dawn|jobfair|afterschool|graduation|teachers>, next, list, off' })
+    await $.command.register({ name: 'uit', description: `UIT themes: /uit <${THEMES.map(theme => theme.id).join('|')}>, next, list, off` })
     await $.command.register({ name: 'uit-preview', description: 'Open a localhost gallery of the UIT theme scenes (/uit-preview stop ends it)' })
 
     const current = await currentId($)
