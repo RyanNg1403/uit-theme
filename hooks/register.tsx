@@ -1,3 +1,4 @@
+import { atom, read, update } from 'claude-code'
 import type { EngineInterface as Engine, Register, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
@@ -479,6 +480,16 @@ const lookFor = (theme: Theme): ThemeSetArgs => {
   }
 }
 
+// The campus scenes come first in THEMES, the crossovers from wizard on.
+const FIRST_CROSSOVER = THEMES.findIndex(theme => theme.id === 'wizard')
+const groupOf = (theme: Theme) => (THEMES.indexOf(theme) < FIRST_CROSSOVER ? 'Campus' : 'Crossovers')
+
+// The in-app preview pane: the theme it shows, and the theme applied, so an apply from the
+// pane or from /uit redraws it.
+const PANE = 'uit-preview'
+const picked = atom({ plugin: 'uit-theme', key: 'pick' } as const, 'navy')
+const applied = atom({ plugin: 'uit-theme', key: 'applied' } as const, 'navy')
+
 const listing = (current: string) =>
   THEMES.map(theme => `${theme.id === current ? '>' : ' '} ${theme.id.padEnd(12)} ${theme.title}: ${theme.blurb}`).join('\n')
 
@@ -487,8 +498,9 @@ const USAGE = [
   '/uit next          cycle to the next theme',
   '/uit list          list themes',
   '/uit off           back to the default look',
-  '/uit-preview       open a localhost gallery of every scene',
-  '/uit-preview stop  stop the gallery server',
+  '/uit-preview       preview and apply themes in a pane beside the chat',
+  '/uit-preview web   open the browser gallery of every scene',
+  '/uit-preview stop  stop the browser gallery server',
 ].join('\n')
 
 // ---------------------------------------------------------------- preview server
@@ -518,6 +530,7 @@ async function startPreview($: Engine, current: string): Promise<string> {
         id: theme.id,
         title: theme.title,
         blurb: theme.blurb,
+        group: groupOf(theme),
         anchors: (theme.palette.dark ?? theme.palette.light)!.gray!.anchors as Record<string, string>,
         roles: theme.palette.roles as Record<string, string>,
         tint: theme.scene.tint,
@@ -575,10 +588,12 @@ export const register: Register = on => {
     }
 
     await $.command.register({ name: 'uit', description: `UIT themes: /uit <${THEMES.map(theme => theme.id).join('|')}>, next, list, off` })
-    await $.command.register({ name: 'uit-preview', description: 'Open a localhost gallery of the UIT theme scenes (/uit-preview stop ends it)' })
+    await $.command.register({ name: 'uit-preview', description: 'Preview and apply UIT themes in a pane (web: browser gallery, stop: end it)' })
 
     const current = await currentId($)
+    await update($, applied, () => current)
     if (current !== 'off') {
+      await update($, picked, () => current)
       await $.theme.set(lookFor(findTheme(current) ?? THEMES[0]!))
     }
 
@@ -597,6 +612,7 @@ export const register: Register = on => {
     if (arg === 'off') {
       await $.store.set(STORE_KEY, 'off')
       await $.theme.clear()
+      await update($, applied, () => 'off')
       return { text: 'UIT themes are off. /uit navy turns them back on.' }
     }
 
@@ -613,8 +629,7 @@ export const register: Register = on => {
       return { text: `Unknown theme "${arg}".\n\n${listing(current)}\n\n${USAGE}` }
     }
 
-    await $.store.set(STORE_KEY, theme.id)
-    const set = await $.theme.set(lookFor(theme))
+    const set = await applyTheme($, theme)
 
     return {
       text: set.isDrawn
@@ -638,6 +653,85 @@ export const register: Register = on => {
 
     return <Svg source={theme.scene.svg} alt={theme.scene.alt} isInteractive />
   })
+
+  on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
+    const elements = $.ui.resolve(e)
+    const { Box, Text, Button, Select } = elements
+    const Svg = 'Svg' in elements ? elements.Svg : undefined
+    const theme = findTheme(await read($, picked)) ?? THEMES[0]!
+    const current = await read($, applied)
+    const isApplied = theme.id === current
+    const anchors = (theme.palette.dark ?? theme.palette.light)!.gray!.anchors as Record<string, string>
+    const roles = theme.palette.roles as Record<string, string>
+    const at = THEMES.indexOf(theme)
+    const pick = (id: string) => update($, picked, () => id)
+    const step = (by: number) => pick(THEMES[(at + by + THEMES.length) % THEMES.length]!.id)
+    const apply = async () => {
+      const set = await applyTheme($, theme)
+      $.ui.toast(set.isDrawn ? `UIT theme: ${theme.title}` : `UIT theme ${theme.title} saved, but nothing draws it here: ${set.reason}`)
+    }
+
+    const scene = Svg ? <Svg source={theme.scene.svg} alt={theme.scene.alt} /> : undefined
+    const swatches = (
+      <Text>
+        {[anchors['surface-0'], anchors['surface-3'], anchors['text-primary'], roles.accent, roles.success, roles.warning, roles.danger, roles.pro].map(color => (
+          <Text color={color}>{'■ '}</Text>
+        ))}
+      </Text>
+    )
+
+    // Minimized to a widget: a glance, since clicks may not reach it.
+    if (e.props.placement === 'widget') {
+      return (
+        <Box flexDirection="column" gap="xs">
+          {scene}
+          <Text weight="semibold" wrap="truncate">{theme.title}</Text>
+        </Box>
+      )
+    }
+
+    const row = (t: Theme) => (
+      <Button key={`theme-${t.id}`} plain dimColor={t.id !== theme.id} onPress={() => pick(t.id)}>
+        {t.id === theme.id ? '▸ ' : '  '}
+        {t.title}
+        {t.id === current ? <Text color="claude"> applied</Text> : ''}
+      </Button>
+    )
+
+    return (
+      <Box flexDirection="column" gap="sm">
+        {scene}
+        <Box flexDirection="row" alignItems="center" gap="sm">
+          <Button key="prev" label="Previous" hotkey="k" onPress={() => step(-1)} />
+          <Select key="pick" value={theme.id} options={THEMES.map(t => ({ value: t.id, label: t.title }))} onSelect={value => pick(value)} />
+          <Button key="next" label="Next" hotkey="j" onPress={() => step(1)} />
+        </Box>
+        <Box flexDirection="column">
+          <Text weight="semibold" size="heading">{theme.title}</Text>
+          <Text dimColor>{theme.blurb}</Text>
+          {swatches}
+        </Box>
+        <Box flexDirection="row" alignItems="center" gap="sm">
+          <Button key="apply" variant="primary" hotkey="a" label={isApplied ? 'Applied' : `Apply ${theme.title}`} onPress={apply} />
+          <Text dimColor mono>/uit {theme.id}</Text>
+        </Box>
+        {(['Campus', 'Crossovers'] as const).map(group => (
+          <Box flexDirection="column" key={`group-${group}`}>
+            <Text dimColor weight="semibold">{group}</Text>
+            {THEMES.filter(t => groupOf(t) === group).map(row)}
+          </Box>
+        ))}
+      </Box>
+    )
+  })
+}
+
+async function applyTheme($: Engine, theme: Theme) {
+  await $.store.set(STORE_KEY, theme.id)
+  await update($, applied, () => theme.id)
+  await update($, picked, () => theme.id)
+
+  return $.theme.set(lookFor(theme))
 }
 
 async function currentId($: Engine): Promise<string> {
@@ -655,6 +749,22 @@ async function currentId($: Engine): Promise<string> {
 }
 
 async function previewCommand($: Engine, arg: string, current: string) {
+  if (arg === '' || arg === 'pane') {
+    if (current !== 'off') {
+      await update($, picked, () => current)
+    }
+    const opened = await $.ui.open({ id: PANE, title: 'UIT themes', focus: true })
+    if (opened.isPlaced || arg === 'pane') {
+      return { text: opened.isPlaced ? 'UIT preview pane opened.' : `The UIT preview pane waits: ${opened.reason}` }
+    }
+    // No surface seats the pane here (a headless run, a narrow terminal): fall back to the browser.
+    arg = 'web'
+  }
+
+  if (arg !== 'web' && arg !== 'stop') {
+    return { text: `Unknown option "${arg}".\n\n${USAGE}` }
+  }
+
   if (arg === 'stop') {
     if (!server) {
       return { text: 'No UIT preview server is running.' }

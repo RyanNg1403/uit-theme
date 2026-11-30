@@ -21,7 +21,7 @@ claude plugin install uit-theme --marketplace RyanNg1403/uit-theme
 
 Then send `/reload-plugins` in any desktop session that's already open.
 
-Switch with `/uit <theme>`. Also: `/uit next`, `/uit off`, and `/uit-preview` for a local gallery (needs `python3`).
+Switch with `/uit <theme>`. Also: `/uit next`, `/uit off`, `/uit-preview` to browse and apply themes in a pane beside the chat, and `/uit-preview web` for a browser gallery (needs `python3`).
 
 ## Campus
 
