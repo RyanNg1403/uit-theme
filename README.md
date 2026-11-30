@@ -1,6 +1,6 @@
 # UIT Themes
 
-Twenty-six animated pixel-art themes for the Claude desktop app, inspired by the University of Information Technology (UIT), VNU-HCM. Each one pairs a moving scene behind the chat with a matching colour palette.
+Twenty-six animated pixel-art themes for the Claude desktop app, inspired by the University of Information Technology (UIT), VNU-HCM.
 
 ![UIT themes switching in the Code tab](docs/demo.gif)
 
@@ -13,9 +13,7 @@ In the Claude desktop app, click + next to the prompt box, then Plugins:
 1. Add marketplace: `RyanNg1403/uit-theme`
 2. Add plugin: `uit-theme`
 
-Then try `/uit navy`.
-
-The `/plugin` command opens a terminal-only panel, so it doesn't work in the desktop app's prompt box. To install from a terminal instead, run:
+Or from a terminal:
 
 ```bash
 claude plugin install uit-theme --marketplace RyanNg1403/uit-theme
@@ -23,20 +21,9 @@ claude plugin install uit-theme --marketplace RyanNg1403/uit-theme
 
 Then send `/reload-plugins` in any desktop session that's already open.
 
-## Commands
-
-| Command | What it does |
-| --- | --- |
-| `/uit <theme>` | Switch to a theme, for example `/uit navy` |
-| `/uit next` | Cycle to the next theme |
-| `/uit list` | List every theme |
-| `/uit off` | Go back to the default look |
-| `/uit-preview` | Open a local gallery of every scene (needs `python3`) |
-| `/uit-preview stop` | Stop the gallery |
+Switch with `/uit <theme>`. Also: `/uit next`, `/uit off`, and `/uit-preview` for a local gallery (needs `python3`).
 
 ## Campus
-
-Twelve scenes from a year at UIT.
 
 <table>
   <tr>
@@ -66,8 +53,6 @@ Twelve scenes from a year at UIT.
 </table>
 
 ## Crossovers
-
-Fourteen scenes of what else could happen to the campus.
 
 <table>
   <tr>
@@ -99,7 +84,5 @@ Fourteen scenes of what else could happen to the campus.
     <td width="50%"><img src="docs/screenshots/overgrown.png" alt="Overgrown: a pixel-art scene"><br><b>Overgrown</b> <code>/uit overgrown</code><br>Twenty years on, nature takes the campus back (light)</td>
   </tr>
 </table>
-
-## Credits
 
 All artwork is original; no university logo is used. MIT licensed.
